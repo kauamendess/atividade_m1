@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "Atividade M1 - Product API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Todos os produtos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/product",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product"]
+        }
+      }
+    },
+    {
+      "name": "POST - Cadastrar produto",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Produto Teste\",\n  \"price\": 150,\n  \"category\": \"Eletrônicos\",\n  \"distributionCenter\": \"Mogi das Cruzes\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/product",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product"]
+        }
+      }
+    },
+    {
+      "name": "GET - Produto por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/product/endpoint2/{{product_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product", "endpoint2", "{{product_id}}"]
+        }
+      }
+    },
+    {
+      "name": "GET - Produtos por categoria (query param)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/product/endpoint1?categoryAsParam=Eletrônicos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product", "endpoint1"],
+          "query": [
+            { "key": "categoryAsParam", "value": "Eletrônicos" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET - Top 5 por preço",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/product/endpoint3/top5byprice",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product", "endpoint3", "top5byprice"]
+        }
+      }
+    },
+    {
+      "name": "GET - Disponibilidade por CEP ✅ (NOVA ATIVIDADE)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/product/availability?id={{product_id}}&cep=08773380",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product", "availability"],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{product_id}}",
+              "description": "ID do produto a consultar"
+            },
+            {
+              "key": "cep",
+              "value": "08773380",
+              "description": "CEP para verificar disponibilidade (08773380 = Mogi das Cruzes)"
+            }
+          ]
+        },
+        "description": "Verifica se o produto está disponível para entrega na cidade do CEP informado.\n\nRetorna true se a cidade do CEP bater com o distribution_center do produto.\n\nExemplos de CEP por cidade:\n- Mogi das Cruzes: 08773380\n- Recife: 50010000\n- Porto Alegre: 90010000"
+      }
+    },
+    {
+      "name": "PUT - Atualizar produto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{product_id}}\",\n  \"name\": \"Produto Atualizado\",\n  \"price\": 200,\n  \"category\": \"Eletrônicos\",\n  \"distributionCenter\": \"Mogi das Cruzes\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/product",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product"]
+        }
+      }
+    },
+    {
+      "name": "DELETE - Desativar produto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/product/{{product_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["product", "{{product_id}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "product_id",
+      "value": "p1",
+      "description": "ID do produto para testes. Substitua pelo ID real retornado ao criar um produto."
+    }
+  ]
+}
